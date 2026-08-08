@@ -6,7 +6,6 @@
   <title>RETRO SNAKE - Arcade 1995 Edition</title>
   <meta name="description" content="A fully featured, polished retro arcade Snake browser game with CRT scanlines, 10 custom snakes, 10 environments, 10 level progression mode, chiptune audio, and 60 FPS performance.">
   
-  <!-- Pixel Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -15,12 +14,9 @@
 </head>
 <body class="crt-enabled scanlines-enabled">
 
-  <!-- Arcade Outer Frame Container -->
   <div id="arcade-wrapper" class="arcade-wrapper">
-    <!-- CRT Curved Bezel & Screen Layer -->
     <div id="crt-screen" class="crt-screen">
       
-      <!-- Scanlines & CRT Distortion Overlay -->
       <div class="crt-overlay" id="crt-overlay">
         <div class="scanlines"></div>
         <div class="vignette"></div>
@@ -28,14 +24,10 @@
         <div class="rgb-split"></div>
       </div>
 
-      <!-- Notification / Alert Toast -->
       <div id="retro-toast" class="retro-toast hidden">
         <span id="toast-text">READY!</span>
       </div>
 
-      <!-- ========================================================
-           SCREEN 1: RETRO HOME / TITLE SCREEN
-           ======================================================== -->
       <section id="screen-title" class="game-screen active">
         <div class="arcade-cabinet-header">
           <span class="cabinet-marquee">★ 1995 ARCADE LEGENDS ★</span>
@@ -43,20 +35,17 @@
         </div>
 
         <div class="title-content-wrapper">
-          <!-- Animated Pixel Snake Logo -->
           <div class="title-logo-container">
             <canvas id="canvas-title-mascot" width="220" height="32" class="title-mascot-canvas"></canvas>
             <h1 class="retro-title-text" data-text="SNAKE">SNAKE</h1>
             <div class="title-sub-badge">ARCADE EDITION 1995</div>
           </div>
 
-          <!-- Blinking Arcade Insert Coin Banner -->
           <div class="insert-coin-banner blink-fast" id="btn-insert-coin">
             ► INSERT COIN ◄<br>
             <span class="press-start-sub">PRESS START OR ENTER</span>
           </div>
 
-          <!-- Retro Main Menu Navigation -->
           <div class="arcade-menu-list">
             <button class="arcade-btn menu-btn selected" id="btn-menu-start" data-target="mode-select">
               <span class="btn-bullet">▶</span> START GAME
@@ -81,7 +70,6 @@
             </button>
           </div>
 
-          <!-- Subtle Title Screen Watermark & Controls Prompt -->
           <div class="title-footer-info">
             <div class="creator-tag">MADE BY <strong>WYZUK</strong> • <span class="tag-github">github.com/wyzuk</span></div>
             <div class="controls-hint">USE [↑ / ↓] OR CLICK TO SELECT • [ENTER / SPACE] CONFIRM</div>
@@ -89,9 +77,6 @@
         </div>
       </section>
 
-      <!-- ========================================================
-           SCREEN 2: MODE SELECT MODAL / SCREEN
-           ======================================================== -->
       <section id="screen-mode-select" class="game-screen hidden">
         <div class="screen-header">
           <button class="arcade-btn btn-back" data-back="title">◀ BACK</button>
@@ -126,9 +111,6 @@
         </div>
       </section>
 
-      <!-- ========================================================
-           SCREEN 3: SNAKE SELECTOR SCREEN
-           ======================================================== -->
       <section id="screen-snake-select" class="game-screen hidden">
         <div class="screen-header">
           <button class="arcade-btn btn-back" data-back="title">◀ BACK</button>
@@ -137,7 +119,6 @@
         </div>
 
         <div class="selector-layout">
-          <!-- Left: Live Preview Arena -->
           <div class="preview-panel arcade-panel">
             <div class="panel-header">PREVIEW ARENA</div>
             <div class="canvas-preview-wrapper">
@@ -163,7 +144,6 @@
             </button>
           </div>
 
-          <!-- Right: Carousel / Grid of 10 Snakes -->
           <div class="roster-panel arcade-panel">
             <div class="roster-nav-header">
               <button class="arcade-btn btn-nav-arrow" id="btn-snake-prev">◀</button>
@@ -171,9 +151,7 @@
               <button class="arcade-btn btn-nav-arrow" id="btn-snake-next">▶</button>
             </div>
 
-            <div class="snake-carousel" id="snake-carousel-container">
-              <!-- Dynamically populated 10 snake cards -->
-            </div>
+            <div class="snake-carousel" id="snake-carousel-container"></div>
 
             <div class="snake-description-box" id="snake-detail-desc">
               "The timeless original green arcade serpent. Pure 8-bit nostalgia."
@@ -182,9 +160,6 @@
         </div>
       </section>
 
-      <!-- ========================================================
-           SCREEN 4: ENVIRONMENT SELECTOR SCREEN
-           ======================================================== -->
       <section id="screen-env-select" class="game-screen hidden">
         <div class="screen-header">
           <button class="arcade-btn btn-back" data-back="title">◀ BACK</button>
@@ -193,7 +168,6 @@
         </div>
 
         <div class="selector-layout">
-          <!-- Left: Live Environment Preview -->
           <div class="preview-panel arcade-panel">
             <div class="panel-header">ENVIRONMENT PREVIEW</div>
             <div class="canvas-preview-wrapper">
@@ -219,7 +193,6 @@
             </button>
           </div>
 
-          <!-- Right: Grid of 10 Environments -->
           <div class="roster-panel arcade-panel">
             <div class="roster-nav-header">
               <button class="arcade-btn btn-nav-arrow" id="btn-env-prev">◀</button>
@@ -227,9 +200,7 @@
               <button class="arcade-btn btn-nav-arrow" id="btn-env-next">▶</button>
             </div>
 
-            <div class="env-carousel" id="env-carousel-container">
-              <!-- Dynamically populated 10 environments -->
-            </div>
+            <div class="env-carousel" id="env-carousel-container"></div>
 
             <div class="snake-description-box" id="env-detail-desc">
               "Classic black arcade screen with glowing neon green grid matrix."
@@ -238,9 +209,6 @@
         </div>
       </section>
 
-      <!-- ========================================================
-           SCREEN 5: LEVEL SELECTOR SCREEN
-           ======================================================== -->
       <section id="screen-level-select" class="game-screen hidden">
         <div class="screen-header">
           <button class="arcade-btn btn-back" data-back="mode-select">◀ BACK</button>
@@ -249,9 +217,7 @@
         </div>
 
         <div class="level-select-container arcade-panel">
-          <div class="level-grid" id="level-grid-container">
-            <!-- Dynamically populated 10 Level Cards -->
-          </div>
+          <div class="level-grid" id="level-grid-container"></div>
 
           <div class="level-info-card arcade-panel" id="selected-level-info">
             <div class="level-info-badge" id="level-badge-title">LEVEL 01: TRAINING</div>
@@ -267,11 +233,7 @@
         </div>
       </section>
 
-      <!-- ========================================================
-           SCREEN 6: GAMEPLAY SCREEN & HUD
-           ======================================================== -->
       <section id="screen-game" class="game-screen hidden">
-        <!-- Arcade Top HUD / Score Bar -->
         <header class="game-hud arcade-panel" id="game-hud">
           <div class="hud-item hud-score">
             <span class="hud-label">SCORE</span>
@@ -307,16 +269,11 @@
           </div>
         </header>
 
-        <!-- Active Powerup Badges HUD Bar -->
-        <div class="active-powerups-hud" id="active-powerups-hud">
-          <!-- Dynamically populated active powerup badges with timers -->
-        </div>
+        <div class="active-powerups-hud" id="active-powerups-hud"></div>
 
-        <!-- Main Canvas Viewport Area -->
         <div class="game-canvas-container" id="game-canvas-container">
           <canvas id="game-canvas" width="600" height="600"></canvas>
           
-          <!-- Floating In-Game Toast / Level Intro Banner -->
           <div id="game-countdown-overlay" class="game-overlay-prompt hidden">
             <div class="level-intro-card arcade-panel">
               <div class="intro-title" id="intro-level-title">LEVEL 01</div>
@@ -325,14 +282,12 @@
             </div>
           </div>
 
-          <!-- Level Goal Tracker Widget for Level Mode -->
           <div class="level-goal-tracker hidden" id="level-goal-tracker">
             <span class="goal-label">APPLES:</span>
             <span class="goal-progress" id="level-goal-progress">0 / 15</span>
           </div>
         </div>
 
-        <!-- Mobile Touch Controls (D-Pad & Action Buttons) -->
         <div class="mobile-controls-container" id="mobile-controls">
           <div class="dpad-wrapper">
             <button class="dpad-btn dpad-up" id="btn-dpad-up" aria-label="Up">▲</button>
@@ -351,9 +306,6 @@
         </div>
       </section>
 
-      <!-- ========================================================
-           SCREEN 7: HIGH SCORES LEADERBOARD SCREEN
-           ======================================================== -->
       <section id="screen-high-scores" class="game-screen hidden">
         <div class="screen-header">
           <button class="arcade-btn btn-back" data-back="title">◀ BACK</button>
@@ -370,9 +322,7 @@
             <span class="col-env">ENV</span>
             <span class="col-level">STAGE</span>
           </div>
-          <div class="scores-table-body" id="scores-table-rows">
-            <!-- Dynamically populated high scores rows -->
-          </div>
+          <div class="scores-table-body" id="scores-table-rows"></div>
         </div>
 
         <div class="hall-of-fame-footer">
@@ -380,9 +330,6 @@
         </div>
       </section>
 
-      <!-- ========================================================
-           SCREEN 8: SETTINGS SCREEN
-           ======================================================== -->
       <section id="screen-settings" class="game-screen hidden">
         <div class="screen-header">
           <button class="arcade-btn btn-back" data-back="title">◀ BACK</button>
@@ -469,9 +416,6 @@
         </div>
       </section>
 
-      <!-- ========================================================
-           SCREEN 9: CREDITS SCREEN
-           ======================================================== -->
       <section id="screen-credits" class="game-screen hidden">
         <div class="screen-header">
           <button class="arcade-btn btn-back" data-back="title">◀ BACK</button>
@@ -518,11 +462,6 @@
         </div>
       </section>
 
-      <!-- ========================================================
-           MODALS & OVERLAYS
-           ======================================================== -->
-
-      <!-- PAUSE MODAL -->
       <div id="modal-pause" class="retro-modal-overlay hidden">
         <div class="retro-modal arcade-panel">
           <h2 class="modal-title blink-slow">■ PAUSED ■</h2>
@@ -535,7 +474,6 @@
         </div>
       </div>
 
-      <!-- GAME OVER MODAL -->
       <div id="modal-game-over" class="retro-modal-overlay hidden">
         <div class="retro-modal arcade-panel crt-glitch-box">
           <div class="game-over-header">
@@ -571,7 +509,6 @@
         </div>
       </div>
 
-      <!-- LEVEL CLEAR / VICTORY MODAL -->
       <div id="modal-level-clear" class="retro-modal-overlay hidden">
         <div class="retro-modal arcade-panel victory-pulse">
           <div class="level-clear-header">
@@ -602,7 +539,6 @@
         </div>
       </div>
 
-      <!-- HIGH SCORE NAME ENTRY MODAL -->
       <div id="modal-high-score-entry" class="retro-modal-overlay hidden">
         <div class="retro-modal arcade-panel high-score-card">
           <div class="hs-celebration blink-fast">★ NEW HIGH SCORE! ★</div>
@@ -623,10 +559,9 @@
         </div>
       </div>
 
-    </div> <!-- /crt-screen -->
-  </div> <!-- /arcade-wrapper -->
+    </div>
+  </div>
 
-  <!-- Load Game Scripts Modularly -->
   <script src="audio.js"></script>
   <script src="particles.js"></script>
   <script src="snakes.js"></script>
