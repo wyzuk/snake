@@ -24,7 +24,6 @@ const LEVEL_CONFIGS = [
     targetFood: 15,
     baseSpeed: 120,
     obstacles: [
-      // 4 Corner brackets
       { x: 5, y: 5 }, { x: 6, y: 5 }, { x: 5, y: 6 },
       { x: 23, y: 5 }, { x: 24, y: 5 }, { x: 24, y: 6 },
       { x: 5, y: 24 }, { x: 5, y: 23 }, { x: 6, y: 24 },
@@ -43,7 +42,6 @@ const LEVEL_CONFIGS = [
     targetFood: 18,
     baseSpeed: 115,
     obstacles: [
-      // Horizontal & vertical maze walls
       { x: 8, y: 8 }, { x: 9, y: 8 }, { x: 10, y: 8 }, { x: 11, y: 8 }, { x: 12, y: 8 },
       { x: 17, y: 8 }, { x: 18, y: 8 }, { x: 19, y: 8 }, { x: 20, y: 8 }, { x: 21, y: 8 },
       { x: 8, y: 21 }, { x: 9, y: 21 }, { x: 10, y: 21 }, { x: 11, y: 21 }, { x: 12, y: 21 },
@@ -64,12 +62,10 @@ const LEVEL_CONFIGS = [
     targetFood: 20,
     baseSpeed: 110,
     obstacles: [
-      // Cross center
       { x: 14, y: 6 }, { x: 15, y: 6 }, { x: 14, y: 7 }, { x: 15, y: 7 },
       { x: 14, y: 22 }, { x: 15, y: 22 }, { x: 14, y: 23 }, { x: 15, y: 23 },
       { x: 6, y: 14 }, { x: 6, y: 15 }, { x: 7, y: 14 }, { x: 7, y: 15 },
       { x: 22, y: 14 }, { x: 22, y: 15 }, { x: 23, y: 14 }, { x: 23, y: 15 },
-      // Center box ring
       { x: 12, y: 12 }, { x: 17, y: 12 }, { x: 12, y: 17 }, { x: 17, y: 17 }
     ],
     movingObstacles: [],
@@ -85,7 +81,6 @@ const LEVEL_CONFIGS = [
     targetFood: 22,
     baseSpeed: 105,
     obstacles: [
-      // Outer square with top/bottom gates
       { x: 10, y: 10 }, { x: 11, y: 10 }, { x: 12, y: 10 }, { x: 17, y: 10 }, { x: 18, y: 10 }, { x: 19, y: 10 },
       { x: 10, y: 19 }, { x: 11, y: 19 }, { x: 12, y: 19 }, { x: 17, y: 19 }, { x: 18, y: 19 }, { x: 19, y: 19 },
       { x: 10, y: 11 }, { x: 10, y: 12 }, { x: 10, y: 13 }, { x: 10, y: 14 }, { x: 10, y: 15 }, { x: 10, y: 16 }, { x: 10, y: 17 }, { x: 10, y: 18 },

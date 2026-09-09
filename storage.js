@@ -38,7 +38,6 @@ class RetroStorageManager {
     ];
   }
 
-  // --- High Scores ---
 
   getHighScores() {
     try {
@@ -87,7 +86,6 @@ class RetroStorageManager {
     return scores.length > 0 ? scores[0].score : 0;
   }
 
-  // --- Settings ---
 
   getSettings() {
     try {
@@ -105,7 +103,6 @@ class RetroStorageManager {
     } catch (e) {}
   }
 
-  // --- Campaign Level Progress ---
 
   getUnlockedLevels() {
     try {
@@ -128,7 +125,6 @@ class RetroStorageManager {
     }
   }
 
-  // --- Reset All Data ---
 
   clearAllData() {
     try {

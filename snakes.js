@@ -19,7 +19,6 @@ const SNAKE_SKINS = {
       ctx.fillStyle = isHead ? '#4eff2e' : (idx % 2 === 0 ? this.primary : this.secondary);
       ctx.fillRect(x + 1, y + 1, size - 2, size - 2);
 
-      // Pixel Inset Highlight
       ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
       ctx.fillRect(x + 2, y + 2, size - 4, 2);
 
@@ -45,7 +44,6 @@ const SNAKE_SKINS = {
       ctx.fillStyle = idx % 2 === 0 ? this.primary : this.secondary;
       ctx.fillRect(x + 1, y + 1, size - 2, size - 2);
 
-      // Pixel scale cross
       ctx.fillStyle = '#ff8899';
       ctx.fillRect(x + Math.floor(size / 2) - 1, y + 2, 2, size - 4);
 
@@ -73,7 +71,6 @@ const SNAKE_SKINS = {
       ctx.fillStyle = idx % 2 === 0 ? this.primary : this.secondary;
       ctx.fillRect(x + 1, y + 1, size - 2, size - 2);
 
-      // Electric core pixel
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(x + Math.floor(size / 2) - 1, y + Math.floor(size / 2) - 1, 2, 2);
 
@@ -100,7 +97,6 @@ const SNAKE_SKINS = {
       ctx.fillStyle = shimmer ? '#fff275' : (idx % 2 === 0 ? this.primary : this.secondary);
       ctx.fillRect(x + 1, y + 1, size - 2, size - 2);
 
-      // Gold border trim
       ctx.strokeStyle = '#996515';
       ctx.lineWidth = 1;
       ctx.strokeRect(x + 1.5, y + 1.5, size - 3, size - 3);
@@ -181,7 +177,6 @@ const SNAKE_SKINS = {
       ctx.fillStyle = idx % 2 === 0 ? this.primary : this.secondary;
       ctx.fillRect(x + 1, y + 1, size - 2, size - 2);
 
-      // Acid bubble
       if ((idx + Math.floor(time * 0.003)) % 3 === 0) {
         ctx.fillStyle = this.accent;
         ctx.fillRect(x + 3, y + 3, 3, 3);
@@ -210,7 +205,6 @@ const SNAKE_SKINS = {
       ctx.fillStyle = flicker > 0 ? '#ff7043' : (idx % 2 === 0 ? this.primary : this.secondary);
       ctx.fillRect(x + 1, y + 1, size - 2, size - 2);
 
-      // Magma core
       ctx.fillStyle = '#ffeb3b';
       ctx.fillRect(x + 4, y + 4, size - 8, size - 8);
 
@@ -236,7 +230,6 @@ const SNAKE_SKINS = {
       ctx.fillStyle = idx % 2 === 0 ? this.primary : this.secondary;
       ctx.fillRect(x + 1, y + 1, size - 2, size - 2);
 
-      // Dark aura border
       ctx.strokeStyle = '#2d2d3a';
       ctx.lineWidth = 1;
       ctx.strokeRect(x + 1.5, y + 1.5, size - 3, size - 3);
@@ -263,13 +256,11 @@ const SNAKE_SKINS = {
       ctx.fillStyle = idx % 2 === 0 ? this.primary : this.secondary;
       ctx.fillRect(x + 1, y + 1, size - 2, size - 2);
 
-      // Royal Gold Stud
       ctx.fillStyle = '#ffd700';
       ctx.fillRect(x + Math.floor(size / 2) - 1, y + Math.floor(size / 2) - 1, 2, 2);
 
       if (isHead) {
         drawRetroEyes(ctx, x, y, size, dir, this.eye, this.pupil);
-        // Draw Pixel Crown on top
         drawCrown(ctx, x, y, size, dir);
       }
     }
@@ -297,12 +288,10 @@ function drawRetroEyes(ctx, x, y, size, dir, eyeColor, pupilColor) {
     e2x = x + size - 6; e2y = y + size - 5;
   }
 
-  // White/Glow Eyeball
   ctx.fillStyle = eyeColor;
   ctx.fillRect(e1x, e1y, eyeSize, eyeSize);
   ctx.fillRect(e2x, e2y, eyeSize, eyeSize);
 
-  // Pupil Pixel
   ctx.fillStyle = pupilColor;
   ctx.fillRect(e1x + (dir.x > 0 ? 1 : 0), e1y + (dir.y > 0 ? 1 : 0), 2, 2);
   ctx.fillRect(e2x + (dir.x > 0 ? 1 : 0), e2y + (dir.y > 0 ? 1 : 0), 2, 2);

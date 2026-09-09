@@ -4,7 +4,6 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // --- DOM Screen Elements ---
   const screens = {
     title: document.getElementById('screen-title'),
     modeSelect: document.getElementById('screen-mode-select'),
@@ -17,7 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
     credits: document.getElementById('screen-credits')
   };
 
-  // Modals
   const modals = {
     pause: document.getElementById('modal-pause'),
     gameOver: document.getElementById('modal-game-over'),
@@ -25,7 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
     highScoreEntry: document.getElementById('modal-high-score-entry')
   };
 
-  // HUD Elements
   const hud = {
     score: document.getElementById('hud-score-val'),
     high: document.getElementById('hud-high-val'),
@@ -45,16 +42,13 @@ document.addEventListener('DOMContentLoaded', () => {
     btnPause: document.getElementById('btn-quick-pause')
   };
 
-  // Canvas
   const gameCanvas = document.getElementById('game-canvas');
   const snakePreviewCanvas = document.getElementById('canvas-snake-preview');
   const envPreviewCanvas = document.getElementById('canvas-env-preview');
 
-  // Initialize Game Engine
   const game = new RetroSnakeGame(gameCanvas);
   let savedSettings = window.storageManager.getSettings();
 
-  // Active Selections State
   let currentSnakeId = savedSettings.selectedSnake || 'classic';
   let currentEnvId = savedSettings.selectedEnv || 'arcade';
   let selectedLevelId = 1;
@@ -63,14 +57,11 @@ document.addEventListener('DOMContentLoaded', () => {
   let envKeys = Object.keys(ENVIRONMENTS);
   let envIndex = Math.max(0, envKeys.indexOf(currentEnvId));
 
-  // Preview Loop Timers
   let previewRafId = null;
 
-  // --- Screen Routing Function ---
   function showScreen(targetScreenName) {
     window.retroAudio.playMenuSelect();
 
-    // Hide all screens
     Object.values(screens).forEach(scr => {
       if (scr) {
         scr.classList.remove('active');
@@ -78,7 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Hide all open modals
     Object.values(modals).forEach(m => {
       if (m) m.classList.add('hidden');
     });
@@ -86,19 +76,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = screens[targetScreenName];
     if (target) {
       target.classList.remove('hidden');
-      // Trigger reflow for transition
       void target.offsetWidth;
       target.classList.add('active');
     }
 
-    // Music routing
     if (targetScreenName === 'title' || targetScreenName === 'credits') {
       window.retroAudio.playMusic('menu');
     } else if (targetScreenName !== 'game') {
       window.retroAudio.playMusic('menu');
     }
 
-    // Specific screen setup hooks
     if (targetScreenName === 'snakeSelect') {
       updateSnakeSelectorUI();
     } else if (targetScreenName === 'envSelect') {
@@ -112,7 +99,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // --- Toast Notification Helper ---
   function showToast(msg) {
     const toast = document.getElementById('retro-toast');
     const toastText = document.getElementById('toast-text');
@@ -125,7 +111,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 2000);
   }
 
-  // --- Snake Selector Screen Logic & Live Preview ---
   function buildSnakeCarousel() {
     const container = document.getElementById('snake-carousel-container');
     if (!container) return;
@@ -159,7 +144,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const s = SNAKE_SKINS[key];
     if (!s) return;
 
-    // Update counter
     document.getElementById('snake-counter').textContent = `${String(snakeIndex + 1).padStart(2, '0')} / ${String(snakeKeys.length).padStart(2, '0')}`;
     document.getElementById('snake-preview-name').textContent = s.name;
     document.getElementById('snake-detail-desc').textContent = `"${s.desc}"`;
@@ -168,7 +152,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('snake-stat-trail').textContent = s.rarity;
     document.getElementById('snake-stat-rarity').textContent = key === currentSnakeId ? 'SELECTED ✓' : 'EQUIP';
 
-    // Highlight selected card
     const cards = document.querySelectorAll('#snake-carousel-container .roster-card');
     cards.forEach((c, idx) => {
       c.classList.toggle('selected', idx === snakeIndex);
@@ -189,7 +172,6 @@ document.addEventListener('DOMContentLoaded', () => {
       pctx.fillStyle = '#06090e';
       pctx.fillRect(0, 0, snakePreviewCanvas.width, snakePreviewCanvas.height);
 
-      // Draw preview grid
       pctx.strokeStyle = 'rgba(57, 255, 20, 0.08)';
       pctx.lineWidth = 1;
       for (let x = 0; x < snakePreviewCanvas.width; x += 15) {
@@ -231,7 +213,6 @@ document.addEventListener('DOMContentLoaded', () => {
     previewRafId = requestAnimationFrame(previewLoop);
   }
 
-  // --- Environment Selector Screen Logic & Live Preview ---
   function buildEnvCarousel() {
     const container = document.getElementById('env-carousel-container');
     if (!container) return;
@@ -293,7 +274,6 @@ document.addEventListener('DOMContentLoaded', () => {
       ectx.save();
       e.drawBackground(ectx, envPreviewCanvas.width, envPreviewCanvas.height, t);
 
-      // Draw Grid
       ectx.strokeStyle = e.gridColor;
       ectx.lineWidth = 1;
       for (let x = 0; x < envPreviewCanvas.width; x += 20) {
@@ -309,12 +289,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ectx.stroke();
       }
 
-      // Draw Mini Sample Walls
       ectx.fillStyle = e.wallColor;
       ectx.fillRect(30, 30, 40, 20);
       ectx.fillRect(230, 180, 40, 20);
 
-      // Draw sample food item in center
       FOOD_TYPES.normal.draw(ectx, 140, 110, 20, t);
 
       e.drawBorder(ectx, envPreviewCanvas.width, envPreviewCanvas.height, t);
@@ -325,7 +303,6 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(envLoop);
   }
 
-  // --- Level Selector Screen Logic ---
   function renderLevelGrid() {
     const gridContainer = document.getElementById('level-grid-container');
     if (!gridContainer) return;
@@ -380,7 +357,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('level-hazards').textContent = hazards.length > 0 ? hazards.join(' • ') : 'NONE';
   }
 
-  // --- High Scores Screen Logic ---
   function renderHighScoresTable() {
     const tableBody = document.getElementById('scores-table-rows');
     if (!tableBody) return;
@@ -403,58 +379,48 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- Settings UI Sync ---
   function syncSettingsUI() {
     savedSettings = window.storageManager.getSettings();
 
-    // CRT
     const btnCrt = document.getElementById('toggle-crt');
     btnCrt.textContent = savedSettings.crt ? 'ON' : 'OFF';
     btnCrt.classList.toggle('active', savedSettings.crt);
     document.body.classList.toggle('crt-enabled', savedSettings.crt);
 
-    // Scanlines
     const btnScan = document.getElementById('toggle-scanlines');
     btnScan.textContent = savedSettings.scanlines ? 'ON' : 'OFF';
     btnScan.classList.toggle('active', savedSettings.scanlines);
     document.body.classList.toggle('scanlines-enabled', savedSettings.scanlines);
 
-    // Shake
     const btnShake = document.getElementById('toggle-shake');
     btnShake.textContent = savedSettings.screenShake ? 'ON' : 'OFF';
     btnShake.classList.toggle('active', savedSettings.screenShake);
 
-    // SFX
     const btnSfx = document.getElementById('toggle-sfx');
     btnSfx.textContent = savedSettings.sfx ? 'ON' : 'OFF';
     btnSfx.classList.toggle('active', savedSettings.sfx);
     window.retroAudio.setSfxEnabled(savedSettings.sfx);
 
-    // Music
     const btnMusic = document.getElementById('toggle-music');
     btnMusic.textContent = savedSettings.music ? 'ON' : 'OFF';
     btnMusic.classList.toggle('active', savedSettings.music);
     window.retroAudio.setMusicEnabled(savedSettings.music);
 
-    // Sliders
     document.getElementById('slider-sfx').value = savedSettings.sfxVolume;
     window.retroAudio.setSfxVolume(savedSettings.sfxVolume / 100);
     document.getElementById('slider-music').value = savedSettings.musicVolume;
     window.retroAudio.setMusicVolume(savedSettings.musicVolume / 100);
 
-    // Particles
     document.querySelectorAll('#group-particles .arcade-option-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.val === savedSettings.particles);
     });
     window.particleEngine.setDensity(savedSettings.particles);
 
-    // Speed
     document.querySelectorAll('#group-speed .arcade-option-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.val === savedSettings.baseSpeed);
     });
   }
 
-  // --- Gameplay Callbacks & HUD Sync ---
   game.onScoreUpdate = (stats) => {
     hud.score.textContent = String(stats.score).padStart(6, '0');
     hud.high.textContent = String(stats.highScore).padStart(6, '0');
@@ -514,7 +480,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('go-apples-eaten').textContent = String(info.applesEaten).padStart(2, '0');
 
     if (info.isHighScore && info.finalScore > 0) {
-      // Prompt for High Score Name Entry!
       setTimeout(() => {
         document.getElementById('hs-score-val').textContent = `${info.finalScore} PTS`;
         modals.highScoreEntry.classList.remove('hidden');
@@ -534,15 +499,12 @@ document.addEventListener('DOMContentLoaded', () => {
     modals.levelClear.classList.remove('hidden');
   };
 
-  // --- Global Event Listeners & Button Bindings ---
 
-  // Start Insert Coin / Title Screen Button
   document.getElementById('btn-insert-coin').addEventListener('click', () => {
     window.retroAudio.init();
     showScreen('modeSelect');
   });
 
-  // Title Menu Buttons
   document.querySelectorAll('.arcade-menu-list .menu-btn').forEach(btn => {
     btn.addEventListener('mouseenter', () => window.retroAudio.playMenuMove());
     btn.addEventListener('click', (e) => {
@@ -558,7 +520,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Universal Back Buttons
   document.querySelectorAll('.btn-back').forEach(btn => {
     btn.addEventListener('click', () => {
       const backTarget = btn.dataset.back;
@@ -567,7 +528,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Mode Selection Cards
   document.querySelectorAll('.btn-play-mode').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -597,7 +557,6 @@ document.addEventListener('DOMContentLoaded', () => {
     game.startLevelGame(lvlId - 1);
   }
 
-  // Snake Selector Controls
   document.getElementById('btn-snake-prev').addEventListener('click', () => {
     snakeIndex = (snakeIndex - 1 + snakeKeys.length) % snakeKeys.length;
     window.retroAudio.playMenuMove();
@@ -618,7 +577,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateSnakeSelectorUI();
   });
 
-  // Environment Selector Controls
   document.getElementById('btn-env-prev').addEventListener('click', () => {
     envIndex = (envIndex - 1 + envKeys.length) % envKeys.length;
     window.retroAudio.playMenuMove();
@@ -639,12 +597,10 @@ document.addEventListener('DOMContentLoaded', () => {
     updateEnvSelectorUI();
   });
 
-  // Level Start Button
   document.getElementById('btn-start-selected-level').addEventListener('click', () => {
     launchLevelGame(selectedLevelId);
   });
 
-  // High Score Initials Submission
   document.getElementById('btn-submit-high-score').addEventListener('click', () => {
     const input = document.getElementById('input-arcade-name');
     const name = input.value.trim().toUpperCase() || 'PLAYER';
@@ -660,7 +616,6 @@ document.addEventListener('DOMContentLoaded', () => {
     showScreen('highScores');
   });
 
-  // Reset High Scores
   document.getElementById('btn-reset-scores').addEventListener('click', () => {
     if (confirm('RESET ALL ARCADE HIGH SCORES TO DEFAULT?')) {
       window.storageManager.clearAllData();
@@ -669,7 +624,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Pause Modal Buttons
   document.getElementById('btn-pause-resume').addEventListener('click', () => {
     modals.pause.classList.add('hidden');
     game.resume();
@@ -691,7 +645,6 @@ document.addEventListener('DOMContentLoaded', () => {
     showScreen('title');
   });
 
-  // Game Over Modal Buttons
   document.getElementById('btn-go-retry').addEventListener('click', () => {
     modals.gameOver.classList.add('hidden');
     if (game.mode === 'levels') {
@@ -713,7 +666,6 @@ document.addEventListener('DOMContentLoaded', () => {
     showScreen('title');
   });
 
-  // Level Clear Modal Buttons
   document.getElementById('btn-clear-next').addEventListener('click', () => {
     modals.levelClear.classList.add('hidden');
     const nextLvl = game.currentLevelIndex + 2;
@@ -734,7 +686,6 @@ document.addEventListener('DOMContentLoaded', () => {
     showScreen('levelSelect');
   });
 
-  // HUD Quick Actions
   hud.btnMute.addEventListener('click', () => {
     const isMuted = window.retroAudio.sfxEnabled;
     window.retroAudio.setSfxEnabled(!isMuted);
@@ -751,7 +702,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Settings Toggles & Sliders
   document.getElementById('toggle-crt').addEventListener('click', () => {
     savedSettings.crt = !savedSettings.crt;
     window.storageManager.saveSettings(savedSettings);
@@ -814,16 +764,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // --- Keyboard Controller ---
   window.addEventListener('keydown', (e) => {
     window.retroAudio.init();
 
-    // Prevent default scrolling for arrow keys & space
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) {
       e.preventDefault();
     }
 
-    // Gameplay Controls
     if (screens.game.classList.contains('active')) {
       switch (e.key) {
         case 'ArrowUp':
@@ -876,7 +823,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // Title / Selector Screen navigation with keyboard
     if (screens.title.classList.contains('active')) {
       if (e.key === 'Enter' || e.key === ' ') {
         showScreen('modeSelect');
@@ -908,7 +854,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // --- Mobile Touch D-Pad Binding ---
   const bindTouch = (elemId, dirX, dirY) => {
     const el = document.getElementById(elemId);
     if (!el) return;
@@ -936,12 +881,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('btn-touch-turbo').addEventListener('click', () => {
-    // Temporary mini boost
     window.retroAudio.playTone(600, 'sawtooth', 0.08, 0.25, 0.01, 200);
     game.powerups.speed = 2500;
   });
 
-  // Touch Swipe Handler on Canvas
   let touchStartX = 0;
   let touchStartY = 0;
   gameCanvas.addEventListener('touchstart', (e) => {
@@ -968,7 +911,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, { passive: true });
 
-  // --- Title Screen Snake Mascot Loop ---
   function startTitleMascotLoop() {
     const mascotCanvas = document.getElementById('canvas-title-mascot');
     if (!mascotCanvas) return;
@@ -985,12 +927,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const snakeX = x - 50;
       const snakeY = 16 + Math.sin(t * 0.008) * 6;
 
-      // Draw little pixel apple ahead of snake
       const appleX = (x + 40) % mascotCanvas.width;
       const appleY = 16 + Math.cos(t * 0.008) * 4;
       FOOD_TYPES.normal.draw(mctx, appleX - 6, appleY - 6, 12, t);
 
-      // Draw 6-segment Classic Green Snake chasing apple
       const activeSkin = SNAKE_SKINS[currentSnakeId] || SNAKE_SKINS.classic;
       for (let i = 5; i >= 0; i--) {
         const segX = snakeX - i * 10;
@@ -1005,7 +945,6 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(mascotLoop);
   }
 
-  // --- Initial Launch Setup ---
   buildSnakeCarousel();
   buildEnvCarousel();
   startSnakePreviewLoop();
@@ -1014,6 +953,5 @@ document.addEventListener('DOMContentLoaded', () => {
   syncSettingsUI();
   game.init();
 
-  // Show Title screen initially
   showScreen('title');
 });

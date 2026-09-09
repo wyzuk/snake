@@ -28,12 +28,10 @@ class RetroAudioEngine {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       this.ctx = new AudioCtx();
 
-      // SFX Bus
       this.sfxGain = this.ctx.createGain();
       this.sfxGain.gain.setValueAtTime(this.sfxVolume, this.ctx.currentTime);
       this.sfxGain.connect(this.ctx.destination);
 
-      // Music Bus
       this.musicGain = this.ctx.createGain();
       this.musicGain.gain.setValueAtTime(this.musicVolume, this.ctx.currentTime);
       this.musicGain.connect(this.ctx.destination);
@@ -88,7 +86,6 @@ class RetroAudioEngine {
     }
   }
 
-  // --- Core Sound Synthesis Primitives ---
 
   playTone(freq, type = 'square', duration = 0.1, startVol = 0.3, endVol = 0.01, pitchSlide = 0) {
     if (!this.sfxEnabled) return;
@@ -144,7 +141,6 @@ class RetroAudioEngine {
     } catch (e) {}
   }
 
-  // --- Game Event Sound FX ---
 
   playMenuMove() {
     this.playTone(520, 'square', 0.04, 0.2, 0.01, 100);
@@ -241,7 +237,6 @@ class RetroAudioEngine {
     }
   }
 
-  // --- Realtime 8-Bit Chiptune Music Generator ---
 
   playMusic(trackName = 'game') {
     this.currentTrack = trackName;

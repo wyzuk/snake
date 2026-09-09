@@ -136,7 +136,6 @@ class RetroParticleEngine {
     return p;
   }
 
-  // --- Particle Emitter Actions ---
 
   spawnFoodBurst(x, y, color = '#ff3344', count = 16) {
     const burstCount = Math.floor(count * this.getMultiplier());
@@ -210,7 +209,6 @@ class RetroParticleEngine {
     }
   }
 
-  // --- Floating Text Popups ---
 
   addPopup(text, x, y, color = '#ffd700', scale = 1.0) {
     this.popups.push({
@@ -226,10 +224,8 @@ class RetroParticleEngine {
     });
   }
 
-  // --- Update & Render Loop ---
 
   update(width, height, envId) {
-    // 1. Update regular burst particles
     for (let i = this.particles.length - 1; i >= 0; i--) {
       const p = this.particles[i];
       p.x += p.vx;
@@ -242,7 +238,6 @@ class RetroParticleEngine {
       }
     }
 
-    // 2. Update popups
     for (let i = this.popups.length - 1; i >= 0; i--) {
       const pop = this.popups[i];
       pop.y += pop.vy;
@@ -254,7 +249,6 @@ class RetroParticleEngine {
       }
     }
 
-    // 3. Update ambient particles
     for (let i = 0; i < this.ambientParticles.length; i++) {
       const ap = this.ambientParticles[i];
       ap.x += ap.vx;
@@ -265,7 +259,6 @@ class RetroParticleEngine {
         ap.alpha = 0.3 + 0.7 * Math.abs(Math.sin(ap.twinkle));
       }
 
-      // Wrap around bounds
       if (ap.x < -10) ap.x = width + 5;
       if (ap.x > width + 10) ap.x = -5;
       if (ap.y < -10) ap.y = height + 5;
@@ -274,7 +267,6 @@ class RetroParticleEngine {
   }
 
   render(ctx) {
-    // Render Ambient Particles first
     for (let i = 0; i < this.ambientParticles.length; i++) {
       const ap = this.ambientParticles[i];
       ctx.fillStyle = ap.color;
@@ -282,7 +274,6 @@ class RetroParticleEngine {
       ctx.fillRect(Math.floor(ap.x), Math.floor(ap.y), ap.size, ap.size);
     }
 
-    // Render Event / Burst Particles
     for (let i = 0; i < this.particles.length; i++) {
       const p = this.particles[i];
       ctx.fillStyle = p.color;
@@ -290,7 +281,6 @@ class RetroParticleEngine {
       ctx.fillRect(Math.floor(p.x), Math.floor(p.y), p.size, p.size);
     }
 
-    // Render Floating Text Popups
     ctx.font = '10px "Press Start 2P", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';

@@ -81,7 +81,6 @@ class RetroSnakeGame {
     this.onPowerupChange = null;
   }
 
-  // --- Initialization & Setup ---
 
   init() {
     this.highScore = window.storageManager.getTopScore();
@@ -101,7 +100,6 @@ class RetroSnakeGame {
     }
   }
 
-  // --- Start / Reset Game Session ---
 
   startClassicGame(speedOption = 'normal') {
     this.mode = 'classic';
@@ -188,7 +186,6 @@ class RetroSnakeGame {
     }
   }
 
-  // --- Input & Direction Buffer ---
 
   handleInput(dirX, dirY) {
     if (this.state !== 'playing') return;
@@ -211,7 +208,6 @@ class RetroSnakeGame {
     this.inputQueue.push({ x: dirX, y: dirY });
   }
 
-  // --- Main Animation Frame Loop (60 FPS) ---
 
   startLoop() {
     const loop = (time) => {
@@ -226,10 +222,8 @@ class RetroSnakeGame {
     this.rafId = requestAnimationFrame(loop);
   }
 
-  // --- Core Game Tick & Physics Update ---
 
   update(time, delta) {
-    // 1. Handle Countdown State
     if (this.state === 'countdown') {
       if (time - this.countdownLastTick >= 800) {
         this.countdownTimer--;
@@ -251,7 +245,6 @@ class RetroSnakeGame {
 
     if (this.state !== 'playing') return;
 
-    // 2. Update Active Powerup Clocks
     let powerupChanged = false;
     for (const key in this.powerups) {
       if (this.powerups[key] > 0) {
@@ -266,7 +259,6 @@ class RetroSnakeGame {
       this.onPowerupChange(this.powerups);
     }
 
-    // 3. Update Combo Clock
     if (this.comboTimer > 0) {
       this.comboTimer -= delta;
       if (this.comboTimer <= 0) {
@@ -278,7 +270,6 @@ class RetroSnakeGame {
       }
     }
 
-    // 4. Update Star Bonus Food Despawn Timer
     for (let i = this.foods.length - 1; i >= 0; i--) {
       const f = this.foods[i];
       if (f.expireTime) {
@@ -289,12 +280,10 @@ class RetroSnakeGame {
       }
     }
 
-    // 5. Update Screen Shake
     if (this.screenShakeTime > 0) {
       this.screenShakeTime -= delta;
     }
 
-    // 6. Dynamic Grid Physics Ticks
     let effectiveInterval = this.baseSpeed;
     if (this.powerups.speed > 0) effectiveInterval *= 0.65;
     if (this.powerups.slow > 0) effectiveInterval *= 1.45;
@@ -310,11 +299,9 @@ class RetroSnakeGame {
       this.tickPhysics(time);
     }
 
-    // 7. Update Particles & Popups
     window.particleEngine.update(this.canvas.width, this.canvas.height, this.env.id);
   }
 
-  // --- Grid Step Physics Execution ---
 
   tickPhysics(time) {
     // Process buffered input
@@ -341,7 +328,6 @@ class RetroSnakeGame {
       }
     }
 
-    // Check Teleporters
     for (let i = 0; i < this.teleporters.length; i++) {
       const tp = this.teleporters[i];
       if (nextX === tp.entry.x && nextY === tp.entry.y) {
@@ -358,12 +344,10 @@ class RetroSnakeGame {
       }
     }
 
-    // Check Static Obstacle Collisions
     for (let i = 0; i < this.obstacles.length; i++) {
       const obs = this.obstacles[i];
       if (nextX === obs.x && nextY === obs.y) {
         if (this.powerups.ghost > 0) {
-          // Ghost mode phases through obstacles safely
         } else {
           this.triggerGameOver('CRASHED INTO SOLID WALL!');
           return;
@@ -371,7 +355,6 @@ class RetroSnakeGame {
       }
     }
 
-    // Check Deadly Spikes Collisions
     for (let i = 0; i < this.spikes.length; i++) {
       const spk = this.spikes[i];
       if (nextX === spk.x && nextY === spk.y) {
@@ -380,7 +363,6 @@ class RetroSnakeGame {
       }
     }
 
-    // Update & Check Moving Obstacles
     this.updateMovingObstacles();
     for (let i = 0; i < this.movingObstacles.length; i++) {
       const mo = this.movingObstacles[i];
@@ -392,7 +374,6 @@ class RetroSnakeGame {
       }
     }
 
-    // Check Self-Collision (avoiding tail tip if it is going to move)
     const willGrow = this.growCounter > 0;
     const bodyLimit = willGrow ? this.snake.length : this.snake.length - 1;
     for (let i = 0; i < bodyLimit; i++) {
@@ -405,28 +386,23 @@ class RetroSnakeGame {
       }
     }
 
-    // Move Snake: Insert new head
     const newHead = { x: nextX, y: nextY };
     this.snake.unshift(newHead);
 
-    // Snake movement trail particle
     window.particleEngine.spawnSnakeTrail(
       newHead.x * this.cellSize + 10,
       newHead.y * this.cellSize + 10,
       this.skin.trail
     );
 
-    // Handle Tail Shrink or Growth
     if (this.growCounter > 0) {
       this.growCounter--;
     } else {
       this.snake.pop();
     }
 
-    // Check Food Consumption
     this.checkFoodEaten(newHead, time);
 
-    // Check Level Mode Victory Condition
     if (this.mode === 'levels') {
       if (this.foodEatenCount >= this.targetFoodForLevel) {
         this.triggerLevelVictory();
@@ -434,13 +410,11 @@ class RetroSnakeGame {
       }
     }
 
-    // Update UI Stats
     if (this.onScoreUpdate) {
       this.onScoreUpdate(this.getStats());
     }
   }
 
-  // --- Moving Obstacles Oscillator ---
 
   updateMovingObstacles() {
     for (let i = 0; i < this.movingObstacles.length; i++) {
@@ -457,7 +431,6 @@ class RetroSnakeGame {
     }
   }
 
-  // --- Food Spawning & Eating ---
 
   spawnFood(specificType = null) {
     const types = ['normal', 'gold', 'speed', 'slow', 'ghost', 'bonus'];
@@ -495,23 +468,18 @@ class RetroSnakeGame {
   getRandomFreeTile() {
     const occupied = new Set();
 
-    // Snake tiles
     for (const seg of this.snake) {
       occupied.add(`${seg.x},${seg.y}`);
     }
-    // Obstacle tiles
     for (const obs of this.obstacles) {
       occupied.add(`${obs.x},${obs.y}`);
     }
-    // Spike tiles
     for (const spk of this.spikes) {
       occupied.add(`${spk.x},${spk.y}`);
     }
-    // Moving obstacle tiles
     for (const mo of this.movingObstacles) {
       occupied.add(`${mo.x},${mo.y}`);
     }
-    // Existing foods
     for (const f of this.foods) {
       occupied.add(`${f.x},${f.y}`);
     }
@@ -537,7 +505,6 @@ class RetroSnakeGame {
         this.foodEatenCount++;
         this.growCounter += f.def.grow;
 
-        // Combo Logic
         if (this.comboTimer > 0) {
           this.combo = Math.min(10, this.combo + 1);
           if (this.combo > this.maxCombo) this.maxCombo = this.combo;
@@ -548,11 +515,9 @@ class RetroSnakeGame {
         }
         this.comboTimer = this.comboMaxTime;
 
-        // Calculate Points
         const earnedPoints = f.def.points * this.combo;
         this.score += earnedPoints;
 
-        // Visual & Audio Feedback
         const px = f.x * this.cellSize + 10;
         const py = f.y * this.cellSize + 10;
         window.particleEngine.spawnFoodBurst(px, py, f.def.color, 20);
@@ -560,19 +525,15 @@ class RetroSnakeGame {
         const popupText = this.combo > 1 ? `+${earnedPoints} (x${this.combo})` : `+${earnedPoints}`;
         window.particleEngine.addPopup(popupText, px, py - 10, f.def.color);
 
-        // Apply Powerup
         if (f.def.durationMs) {
           this.powerups[f.type] = f.def.durationMs;
           if (this.onPowerupChange) this.onPowerupChange(this.powerups);
         }
 
-        // Remove eaten food
         this.foods.splice(i, 1);
 
-        // Spawn replacement food
         this.spawnFood('normal');
 
-        // Chance to spawn special bonus food
         if (Math.random() < 0.4 && this.foods.length < 3) {
           this.spawnFood();
         }
@@ -582,7 +543,6 @@ class RetroSnakeGame {
     }
   }
 
-  // --- End States: Game Over & Level Victory ---
 
   triggerGameOver(reason = 'CRASHED!') {
     this.state = 'gameover';
@@ -617,11 +577,9 @@ class RetroSnakeGame {
     window.retroAudio.playLevelClear();
     window.particleEngine.spawnLevelClearCelebration(this.canvas.width, this.canvas.height);
 
-    // Calculate Victory Bonus Points
     const bonusPoints = 500 * (this.currentLevelIndex + 1);
     this.score += bonusPoints;
 
-    // Unlock next level in storage
     const nextLevelId = this.currentLevelIndex + 2;
     if (nextLevelId <= LEVEL_CONFIGS.length) {
       window.storageManager.unlockLevel(nextLevelId);
@@ -669,7 +627,6 @@ class RetroSnakeGame {
     };
   }
 
-  // --- Canvas Rendering (60 FPS) ---
 
   render(time) {
     const ctx = this.ctx;
@@ -678,17 +635,14 @@ class RetroSnakeGame {
 
     ctx.save();
 
-    // 1. Screen Shake Offset
     if (this.screenShakeTime > 0) {
       const shakeX = (Math.random() - 0.5) * this.screenShakeIntensity;
       const shakeY = (Math.random() - 0.5) * this.screenShakeIntensity;
       ctx.translate(shakeX, shakeY);
     }
 
-    // 2. Draw Environment Background
     this.env.drawBackground(ctx, w, h, time);
 
-    // 3. Draw Grid Lines
     ctx.strokeStyle = this.env.gridColor;
     ctx.lineWidth = 1;
     for (let x = 0; x <= w; x += this.cellSize) {
@@ -704,7 +658,6 @@ class RetroSnakeGame {
       ctx.stroke();
     }
 
-    // 4. Draw Static Obstacle Walls
     ctx.fillStyle = this.env.wallColor;
     for (let i = 0; i < this.obstacles.length; i++) {
       const obs = this.obstacles[i];
@@ -713,13 +666,11 @@ class RetroSnakeGame {
 
       ctx.fillRect(ox + 1, oy + 1, this.cellSize - 2, this.cellSize - 2);
 
-      // Pixel Inset Border
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
       ctx.lineWidth = 1;
       ctx.strokeRect(ox + 2, oy + 2, this.cellSize - 4, this.cellSize - 4);
     }
 
-    // 5. Draw Deadly Spikes
     for (let i = 0; i < this.spikes.length; i++) {
       const spk = this.spikes[i];
       const sx = spk.x * this.cellSize;
@@ -733,7 +684,6 @@ class RetroSnakeGame {
       ctx.fillRect(sx + 9, sy + 9, 2, 2);
     }
 
-    // 6. Draw Moving Hazards
     for (let i = 0; i < this.movingObstacles.length; i++) {
       const mo = this.movingObstacles[i];
       const mx = mo.x * this.cellSize;
@@ -747,7 +697,6 @@ class RetroSnakeGame {
       ctx.strokeRect(mx + 2, my + 2, this.cellSize - 4, this.cellSize - 4);
     }
 
-    // 7. Draw Teleporters
     for (let i = 0; i < this.teleporters.length; i++) {
       const tp = this.teleporters[i];
       const tx = tp.entry.x * this.cellSize;
@@ -763,7 +712,6 @@ class RetroSnakeGame {
       ctx.fillRect(tx + 7 - tpPulse / 2, ty + 7 - tpPulse / 2, 6 + tpPulse, 6 + tpPulse);
     }
 
-    // 8. Draw Active Food Items
     for (let i = 0; i < this.foods.length; i++) {
       const f = this.foods[i];
       const fx = f.x * this.cellSize;
@@ -775,7 +723,6 @@ class RetroSnakeGame {
       }
     }
 
-    // 9. Draw Snake (Tail to Head)
     for (let i = this.snake.length - 1; i >= 0; i--) {
       const seg = this.snake[i];
       const sx = seg.x * this.cellSize;
@@ -796,10 +743,8 @@ class RetroSnakeGame {
       );
     }
 
-    // 10. Draw Particles & Popups
     window.particleEngine.render(ctx);
 
-    // 11. Draw Environment Outer Border
     this.env.drawBorder(ctx, w, h, time);
 
     ctx.restore();
